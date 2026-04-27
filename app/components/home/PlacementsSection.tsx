@@ -31,13 +31,13 @@ export function PlacementsSection() {
               {logos.map((logo, index) => (
                 <div
                   key={`${logo.name}-${index}`}
-                  className="relative h-[48px] w-[140px] shrink-0 grayscale transition-all duration-400 hover:grayscale-0 sm:h-[56px] sm:w-[160px] lg:h-[60px] lg:w-[180px]"
+                  className="relative h-[64px] w-[180px] shrink-0 transition-all duration-400 sm:h-[80px] sm:w-[220px] lg:h-[96px] lg:w-[260px]"
                 >
                   <Image
                     src={logo.src}
                     alt={logo.name}
                     fill
-                    sizes="180px"
+                    sizes="260px"
                     className="object-contain"
                   />
                 </div>

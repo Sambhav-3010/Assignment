@@ -142,6 +142,18 @@ export const smartSlides: SmartSlide[] = [
       "Meet the future of attendance. Our AI-powered system syncs student records automatically, updates data in real time, and ensures flawless accuracy so teachers can focus on outcomes, not admin work.",
     image: asset("/assets/images/main/smart/attendance.webp"),
   },
+  {
+    title: "Smart Canteen",
+    description:
+      "Experience a smarter way to dine with AI-powered shelves! Browse menus, place orders, and make payments seamlessly—all in one place. Say goodbye to long waits and order errors, and hello to effortless convenience.",
+    image: "https://gandhinagaruniversity.online/assets/images/main/smart/canteen.webp",
+  },
+  {
+    title: "Smart Library",
+    description:
+      "Discover a smarter library experience! Our AI-powered counselors help you find books, journals, and resources—even if you can't recall the exact title or author. Learning just got easier and more intuitive!",
+    image: "https://gandhinagaruniversity.online/assets/images/main/smart/library.webp",
+  },
 ];
 
 export const engageSlides: EngageSlide[] = [
@@ -188,10 +200,10 @@ export const engageSlides: EngageSlide[] = [
           "Provides 24/7 availability through counseling rooms or web browsers, offering precise and up-to-date information.",
       },
       {
-        iconType: "globe",
-        title: "Comprehensive and Accessible",
+        iconType: "heart",
+        title: "Mental Health Support",
         description:
-          "Provides 24/7 availability through counseling rooms or web browsers, offering precise and up-to-date information.",
+          "Monitors well-being and offers confidential resources and strategies to maintain mental health.",
       }
     ],
   },
@@ -213,10 +225,10 @@ export const engageSlides: EngageSlide[] = [
           "Allows students to interact with holograms, fostering curiosity and enhancing comprehension through hands-on engagement.",
       },
       {
-        iconType: "hand",
-        title: "Immersive Interaction",
+        iconType: "video-camera",
+        title: "Remote Accessibility",
         description:
-          "Allows students to interact with holograms, fostering curiosity and enhancing comprehension through hands-on engagement.",
+          "Allows remote students to attend virtually as holograms, bridging the gap between distance and in-person learning.",
       }
     ],
   },

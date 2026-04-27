@@ -49,7 +49,7 @@ export function SmartSection() {
           adapt to your pace.
         </p>
 
-        <div className="mx-auto mt-10 w-full max-w-[1050px]">
+        <div className="mx-auto mt-10 w-full max-w-[1150px]">
           <div className="flex items-center gap-4 lg:gap-6">
             {/* Prev Arrow */}
             <button
@@ -78,11 +78,11 @@ export function SmartSection() {
 
             {/* Content Card */}
             <div
-              className={`neumorph flex-1 overflow-hidden rounded-3xl transition-all duration-500 ${
+              className={`neumorph flex-1 overflow-hidden rounded-3xl transition-all duration-500 flex flex-col min-h-[500px] sm:min-h-[400px] lg:min-h-[450px] ${
                 isAnimating ? "scale-[0.97] opacity-60" : "scale-100 opacity-100"
               }`}
             >
-              <div className="grid lg:grid-cols-[1.15fr_1fr]">
+              <div className="grid lg:grid-cols-[1.15fr_1fr] flex-1">
                 {/* Image */}
                 <div
                   className={`flex items-center justify-center overflow-hidden transition-all duration-500 ${
