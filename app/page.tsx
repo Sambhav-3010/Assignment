@@ -15,7 +15,7 @@ import { TestimonialsSection } from "./components/home/TestimonialsSection";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#f3f4f6] text-[#1e2a44]">
+    <div className="min-h-screen bg-gradient-to-b from-[#f5f7fb] to-[#eef1f7] text-[#1e2a44]">
       <AnnouncementBar />
       <MainHeader />
 

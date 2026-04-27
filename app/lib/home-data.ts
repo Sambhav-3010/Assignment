@@ -3,6 +3,7 @@ import { asset } from "./assets";
 export type StatItem = {
   value: string;
   label: string;
+  icon?: string;
 };
 
 export type SupportCard = {
@@ -14,6 +15,19 @@ export type SmartSlide = {
   title: string;
   description: string;
   image: string;
+};
+
+export type EngageSlide = {
+  name: string;
+  subtitle: string;
+  image: string;
+  features: { icon: string; title: string; description: string }[];
+};
+
+export type TestimonialItem = {
+  text: string;
+  author: string;
+  role: string;
 };
 
 export const stats: StatItem[] = [
@@ -32,6 +46,11 @@ export const placements: string[] = [
   "Capgemini",
 ];
 
+export const placementLogos: string[] = [
+  asset("/assets/images/main/0.png"),
+  asset("/assets/images/main/3.png"),
+];
+
 export const companionFeatures: string[] = [
   "Literature Review: Identifies and organizes relevant studies.",
   "Data Analysis: Extracts insights from large datasets.",
@@ -39,13 +58,37 @@ export const companionFeatures: string[] = [
   "Plagiarism Detection: Ensures authenticity by preventing plagiarism.",
 ];
 
-export const testimonials: string[] = [
-  "My presentation and communication skills developed by hosting several events under GIT's E-cell, Techfest and Cultural fest.",
-  "Whatever I am today, whatever I have achieved, is due to GIIT and its faculties.",
-  "GIIT provides excellent opportunities for mastering technical skills.",
-  "Got opportunities to lead and represent at multiple cultural and technical events.",
-  "Proud to be part of GIIT Techfest team and enhance technical abilities.",
-  "The college environment helped me become confident and future ready.",
+export const testimonials: TestimonialItem[] = [
+  {
+    text: "My presentation and communication skills developed by hosting several events under GIT's E-cell, Techfest and Cultural fest.",
+    author: "Priya Sharma",
+    role: "B.Tech CSE, 2024",
+  },
+  {
+    text: "Whatever I am today, whatever I have achieved, is due to GIIT and its faculties.",
+    author: "Rohan Patel",
+    role: "MBA, 2023",
+  },
+  {
+    text: "GIIT provides excellent opportunities for mastering technical skills.",
+    author: "Ananya Gupta",
+    role: "B.Tech IT, 2024",
+  },
+  {
+    text: "Got opportunities to lead and represent at multiple cultural and technical events.",
+    author: "Vikram Singh",
+    role: "B.Sc CS, 2023",
+  },
+  {
+    text: "Proud to be part of GIIT Techfest team and enhance technical abilities.",
+    author: "Sneha Desai",
+    role: "B.Tech ECE, 2024",
+  },
+  {
+    text: "The college environment helped me become confident and future ready.",
+    author: "Arjun Mehta",
+    role: "BBA, 2023",
+  },
 ];
 
 export const supportCards: SupportCard[] = [
@@ -83,15 +126,75 @@ export const smartSlides: SmartSlide[] = [
     image: asset("/assets/images/main/smart/class.webp"),
   },
   {
-    title: "Smart Library",
-    description:
-      "Discover a smarter library experience. Our AI-powered counselors help you find books, journals, and resources, even when you cannot recall the exact title or author. Learning becomes faster and more intuitive.",
-    image: asset("/assets/images/main/smart/library.webp"),
-  },
-  {
     title: "Smart Attendance",
     description:
       "Meet the future of attendance. Our AI-powered system syncs student records automatically, updates data in real time, and ensures flawless accuracy so teachers can focus on outcomes, not admin work.",
     image: asset("/assets/images/main/smart/attendance.webp"),
+  },
+];
+
+export const engageSlides: EngageSlide[] = [
+  {
+    name: "Iraaj",
+    subtitle: "Helpful Humanoid",
+    image: asset("/assets/images/main/iraaj.webp"),
+    features: [
+      {
+        icon: "👤",
+        title: "Interactive Student Guide",
+        description:
+          "Humanoid design for answering queries, providing directions, and assisting with campus-related information.",
+      },
+      {
+        icon: "🌐",
+        title: "Campus Safety",
+        description:
+          "Real-time AI-powered monitoring, analysis, and response to enhance security.",
+      },
+      {
+        icon: "⚙️",
+        title: "Operational Support",
+        description:
+          "Streamlines campus efficiency by addressing and managing operational scenarios effectively.",
+      },
+    ],
+  },
+  {
+    name: "Saaha",
+    subtitle: "A.I. Counsellor",
+    image: asset("/assets/images/main/saaha.webp"),
+    features: [
+      {
+        icon: "📊",
+        title: "Personalized Career Guidance",
+        description:
+          "Analyzes individual learning patterns, preferences, and goals, offering tailored advice for career and university programs.",
+      },
+      {
+        icon: "🔗",
+        title: "Comprehensive and Accessible",
+        description:
+          "Provides 24/7 availability through counseling rooms or web browsers, offering precise and up-to-date information.",
+      },
+    ],
+  },
+  {
+    name: "Aaja",
+    subtitle: "Immersive Holographic Display",
+    image: asset("/assets/images/main/saha%201%20(2).webp"),
+    features: [
+      {
+        icon: "🎯",
+        title: "3D Holographic Learning",
+        description:
+          "Brings concepts to life with visually engaging holographic displays, making complex subjects easier to understand.",
+      },
+      {
+        icon: "🤝",
+        title: "Immersive Interaction",
+        description:
+          "Allows students to interact with holograms, fostering curiosity and enhancing comprehension through hands-on engagement.",
+      },
+    ],
   },
 ];

@@ -1,25 +1,41 @@
 import { supportCards } from "../../lib/home-data";
 import { containerClass } from "../../lib/styles";
 
+const cardIcons = ["🎯", "🧠", "💬", "🤝", "🚀", "💼"];
+
 export function SupportSection() {
   return (
-    <section className="bg-[#f3f4f6] py-14 lg:py-24">
+    <section className="bg-gradient-to-b from-[#f0f2f7] to-[#e8ecf4] py-16 lg:py-28">
       <div className={containerClass}>
-        <h2 className="text-center text-4xl font-semibold sm:text-5xl">
-          How our A.I. Systems Support our Students
+        <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          How our{" "}
+          <span className="bg-gradient-to-r from-[#274c95] to-[#4a7dd4] bg-clip-text text-transparent">
+            A.I. Systems
+          </span>{" "}
+          Support our Students
         </h2>
-        <div className="mt-7 grid items-center gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <div className="aspect-[3/4] max-h-[470px] rounded-3xl bg-gradient-to-br from-[#fefefe] via-[#d9e3f5] to-[#bccae5]" />
-          <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-            {supportCards.map((card) => (
-              <article key={card.title} className="rounded-[10px] bg-[#1f3d73] p-3.5 text-white">
-                <h3 className="text-base font-semibold">{card.title}</h3>
-                <p className="mt-2 text-sm leading-[1.35] text-[#d7e4ff]">
-                  {card.body}
-                </p>
-              </article>
-            ))}
-          </div>
+        <p className="mx-auto mt-4 max-w-[55ch] text-center text-lg text-[#586481]">
+          Discover the intelligent tools that empower every step of your
+          academic journey.
+        </p>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {supportCards.map((card, i) => (
+            <article
+              key={card.title}
+              className="group neumorph rounded-2xl p-6 transition-all duration-300 hover:shadow-[12px_12px_24px_#c5c5c8,-12px_-12px_24px_#ffffff] hover:-translate-y-1"
+            >
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1f3d73] to-[#274c95] text-2xl shadow-[0_4px_12px_rgba(31,61,115,0.3)]">
+                {cardIcons[i]}
+              </div>
+              <h3 className="text-xl font-bold text-[#1f2e4a]">
+                {card.title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#5a6f8e]">
+                {card.body}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

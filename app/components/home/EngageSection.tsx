@@ -1,37 +1,267 @@
+"use client";
+
+import Image from "next/image";
+import { useState, useCallback } from "react";
+
+import { engageSlides } from "../../lib/home-data";
 import { containerClass } from "../../lib/styles";
 
 export function EngageSection() {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"left" | "right">("right");
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [arrowBounce, setArrowBounce] = useState<"left" | "right" | null>(
+    null
+  );
+
+  const current = engageSlides[index];
+
+  const goTo = useCallback(
+    (dir: "left" | "right") => {
+      if (isAnimating) return;
+      setArrowBounce(dir);
+      setDirection(dir);
+      setIsAnimating(true);
+
+      setTimeout(() => {
+        setIndex((prev) =>
+          dir === "right"
+            ? (prev + 1) % engageSlides.length
+            : (prev - 1 + engageSlides.length) % engageSlides.length
+        );
+        setIsAnimating(false);
+        setArrowBounce(null);
+      }, 400);
+    },
+    [isAnimating]
+  );
+
   return (
-    <section className="bg-[#f3f4f6] py-14 lg:py-20">
+    <section className="bg-gradient-to-b from-[#f0f2f7] to-[#e8ecf4] py-16 lg:py-24">
       <div className={containerClass}>
-        <h2 className="text-center text-4xl font-semibold sm:text-5xl">
-          Engage with your A.I. Companions
+        <h2 className="text-center text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          Engage with your{" "}
+          <span className="bg-gradient-to-r from-[#1f3d73] to-[#4a7dd4] bg-clip-text text-transparent">
+            A.I. Companions
+          </span>
         </h2>
-        <div className="mx-auto mt-6 grid w-full max-w-[980px] items-center gap-3 lg:grid-cols-[auto_1.1fr_1fr_auto]">
-          <button
-            className="hidden h-10 w-10 rounded-full bg-white text-lg font-extrabold text-[#26406d] shadow-[0_8px_20px_rgba(17,44,92,0.14)] lg:block"
-            type="button"
-            aria-label="Prev"
-          >
-            {"<"}
-          </button>
-          <div className="min-h-[220px] rounded-xl border-2 border-[#71b0ff] bg-gradient-to-br from-[#afb8c7] to-[#5a6475] lg:rounded-r-none" />
-          <article className="min-h-[220px] rounded-xl bg-[#25478a] p-6 text-white lg:rounded-l-none">
-            <h3 className="text-4xl font-semibold">Iraaj</h3>
-            <p className="mt-1 font-bold text-[#dbe6ff]">Helpful Humanoid</p>
-            <ul className="mt-4 grid list-disc gap-2 pl-5 leading-[1.35]">
-              <li>Interactive student guidance for campus information.</li>
-              <li>Real-time campus safety analysis and response.</li>
-              <li>Operational support for day-to-day campus services.</li>
-            </ul>
-          </article>
-          <button
-            className="hidden h-10 w-10 rounded-full bg-white text-lg font-extrabold text-[#26406d] shadow-[0_8px_20px_rgba(17,44,92,0.14)] lg:block"
-            type="button"
-            aria-label="Next"
-          >
-            {">"}
-          </button>
+        <p className="mx-auto mt-4 max-w-[60ch] text-center text-lg text-[#586481]">
+          Meet the intelligent companions that make campus life smarter, safer,
+          and more immersive.
+        </p>
+
+        <div className="mx-auto mt-10 w-full max-w-[1100px]">
+          <div className="flex items-center gap-4 lg:gap-6">
+            {/* Prev Arrow */}
+            <button
+              className={`group relative hidden h-14 w-14 shrink-0 items-center justify-center rounded-full lg:flex ${
+                arrowBounce === "left" ? "animate-bounce-arrow" : ""
+              } neumorph transition-all duration-300 hover:shadow-[12px_12px_24px_#c5c5c8,-12px_-12px_24px_#ffffff]`}
+              type="button"
+              aria-label="Previous companion"
+              onClick={() => goTo("left")}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.5}
+                stroke="currentColor"
+                className="h-6 w-6 text-[#1f3d73] transition-transform duration-300 group-hover:-translate-x-1"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.75 19.5 8.25 12l7.5-7.5"
+                />
+              </svg>
+            </button>
+
+            {/* Card */}
+            <div
+              className={`neumorph flex-1 overflow-hidden rounded-3xl transition-all duration-500 ${
+                isAnimating ? "scale-[0.97] opacity-60" : "scale-100 opacity-100"
+              }`}
+            >
+              <div className="grid lg:grid-cols-[1fr_1.2fr]">
+                {/* Image Side */}
+                <div className="relative min-h-[300px] overflow-hidden bg-gradient-to-br from-[#c8d8f0] to-[#a3b8db] lg:min-h-[420px]">
+                  {/* Decorative shapes */}
+                  <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#1f3d73]/10 blur-2xl" />
+                  <div className="absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-[#4a7dd4]/15 blur-xl" />
+
+                  {/* Companion name overlay */}
+                  <div className="absolute left-6 top-6 z-10">
+                    <div className="glass-light rounded-2xl px-5 py-3">
+                      <h3 className="text-3xl font-bold text-[#1f3d73] lg:text-4xl">
+                        {current.name}
+                      </h3>
+                      <p className="text-sm font-semibold text-[#4a6a9e]">
+                        {current.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`relative z-[1] flex h-full items-end justify-center px-4 pb-0 pt-20 transition-all duration-500 ${
+                      isAnimating
+                        ? direction === "right"
+                          ? "-translate-x-8 opacity-0"
+                          : "translate-x-8 opacity-0"
+                        : "translate-x-0 opacity-100"
+                    }`}
+                  >
+                    <div className="relative w-full max-w-[380px] overflow-hidden rounded-t-2xl border-4 border-b-0 border-[#3d70ba]/40 shadow-[0_-8px_30px_rgba(31,61,115,0.2)]">
+                      <Image
+                        src={current.image}
+                        alt={current.name}
+                        width={600}
+                        height={500}
+                        sizes="(max-width: 1024px) 80vw, 400px"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Features Side */}
+                <div className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] p-8 lg:p-10">
+                  <div
+                    className={`grid gap-5 transition-all duration-500 ${
+                      isAnimating
+                        ? direction === "right"
+                          ? "translate-x-8 opacity-0"
+                          : "-translate-x-8 opacity-0"
+                        : "translate-x-0 opacity-100"
+                    }`}
+                  >
+                    {current.features.map((feature, i) => (
+                      <div
+                        key={feature.title}
+                        className="glass group rounded-2xl p-5 transition-all duration-300 hover:bg-white/20 hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)]"
+                        style={{ animationDelay: `${i * 100}ms` }}
+                      >
+                        <div className="flex items-start gap-4">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl">
+                            {feature.icon}
+                          </span>
+                          <div>
+                            <h4 className="text-lg font-bold text-white">
+                              {feature.title}
+                            </h4>
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#c4d6f5]">
+                              {feature.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Next Arrow */}
+            <button
+              className={`group relative hidden h-14 w-14 shrink-0 items-center justify-center rounded-full lg:flex ${
+                arrowBounce === "right" ? "animate-bounce-arrow" : ""
+              } neumorph transition-all duration-300 hover:shadow-[12px_12px_24px_#c5c5c8,-12px_-12px_24px_#ffffff]`}
+              type="button"
+              aria-label="Next companion"
+              onClick={() => goTo("right")}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.5}
+                stroke="currentColor"
+                className="h-6 w-6 text-[#1f3d73] transition-transform duration-300 group-hover:translate-x-1"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </button>
+          </div>
+
+          {/* Dot indicators */}
+          <div className="mt-8 flex items-center justify-center gap-3">
+            {engageSlides.map((slide, i) => (
+              <button
+                key={slide.name}
+                type="button"
+                aria-label={`Go to ${slide.name}`}
+                onClick={() => {
+                  if (i !== index) {
+                    setDirection(i > index ? "right" : "left");
+                    setIsAnimating(true);
+                    setTimeout(() => {
+                      setIndex(i);
+                      setIsAnimating(false);
+                    }, 400);
+                  }
+                }}
+                className={`h-3 rounded-full transition-all duration-500 ${
+                  i === index
+                    ? "w-10 bg-gradient-to-r from-[#1f3d73] to-[#4a7dd4] shadow-[0_0_12px_rgba(74,125,212,0.5)]"
+                    : "w-3 bg-[#c5cee0] hover:bg-[#8a9bc0]"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Mobile arrows */}
+          <div className="mt-5 flex justify-center gap-4 lg:hidden">
+            <button
+              className={`flex h-12 w-12 items-center justify-center rounded-full ${
+                arrowBounce === "left" ? "animate-bounce-arrow" : ""
+              } neumorph`}
+              type="button"
+              aria-label="Previous companion"
+              onClick={() => goTo("left")}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.5}
+                stroke="currentColor"
+                className="h-5 w-5 text-[#1f3d73]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.75 19.5 8.25 12l7.5-7.5"
+                />
+              </svg>
+            </button>
+            <button
+              className={`flex h-12 w-12 items-center justify-center rounded-full ${
+                arrowBounce === "right" ? "animate-bounce-arrow" : ""
+              } neumorph`}
+              type="button"
+              aria-label="Next companion"
+              onClick={() => goTo("right")}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2.5}
+                stroke="currentColor"
+                className="h-5 w-5 text-[#1f3d73]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
