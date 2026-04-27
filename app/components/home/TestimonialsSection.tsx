@@ -33,7 +33,7 @@ export function TestimonialsSection() {
           {row1.map((item, i) => (
             <article
               key={`row1-${i}`}
-              className="group w-[380px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-all duration-300 hover:border-[#f3cf6e]/30 hover:bg-white/[0.12] hover:shadow-[0_8px_32px_rgba(243,207,110,0.12)]"
+              className="group w-[280px] sm:w-[320px] lg:w-[380px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.06] p-5 lg:p-6 backdrop-blur-md transition-all duration-300 hover:border-[#f3cf6e]/30 hover:bg-white/[0.12] hover:shadow-[0_8px_32px_rgba(243,207,110,0.12)]"
             >
               {/* Stars */}
               <div className="flex gap-1 text-[#f3cf6e]">
@@ -54,7 +54,7 @@ export function TestimonialsSection() {
                 ))}
               </div>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-[#c8d9f5]">
+              <p className="mt-4 text-[14px] lg:text-[15px] leading-relaxed text-[#c8d9f5]">
                 &ldquo;{item.text}&rdquo;
               </p>
 
@@ -84,7 +84,7 @@ export function TestimonialsSection() {
           {row2.map((item, i) => (
             <article
               key={`row2-${i}`}
-              className="group w-[380px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md transition-all duration-300 hover:border-[#f3cf6e]/30 hover:bg-white/[0.12] hover:shadow-[0_8px_32px_rgba(243,207,110,0.12)]"
+              className="group w-[280px] sm:w-[320px] lg:w-[380px] shrink-0 rounded-2xl border border-white/10 bg-white/[0.06] p-5 lg:p-6 backdrop-blur-md transition-all duration-300 hover:border-[#f3cf6e]/30 hover:bg-white/[0.12] hover:shadow-[0_8px_32px_rgba(243,207,110,0.12)]"
             >
               <div className="flex gap-1 text-[#f3cf6e]">
                 {[...Array(5)].map((_, s) => (
@@ -104,7 +104,7 @@ export function TestimonialsSection() {
                 ))}
               </div>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-[#c8d9f5]">
+              <p className="mt-4 text-[14px] lg:text-[15px] leading-relaxed text-[#c8d9f5]">
                 &ldquo;{item.text}&rdquo;
               </p>
 

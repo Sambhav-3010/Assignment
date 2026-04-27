@@ -127,25 +127,23 @@ export function EngageSection() {
             >
               <div className="grid lg:grid-cols-[1fr_1.2fr]">
                 {/* Image Side */}
-                <div className="relative min-h-[300px] overflow-hidden bg-gradient-to-br from-[#c8d8f0] to-[#a3b8db] lg:min-h-[420px]">
+                <div className="relative flex flex-col justify-center min-h-[300px] overflow-hidden bg-gradient-to-br from-[#c8d8f0] to-[#a3b8db] lg:min-h-[420px] p-6 lg:p-8">
                   {/* Decorative shapes */}
                   <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#1f3d73]/10 blur-2xl" />
                   <div className="absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-[#4a7dd4]/15 blur-xl" />
 
-                  {/* Companion name overlay */}
-                  <div className="absolute left-6 top-6 z-10">
-                    <div className="glass-light rounded-2xl px-5 py-3">
-                      <h3 className="text-3xl font-bold text-[#1f3d73] lg:text-4xl">
-                        {current.name}
-                      </h3>
-                      <p className="text-sm font-semibold text-[#4a6a9e]">
-                        {current.subtitle}
-                      </p>
-                    </div>
+                  {/* Companion name */}
+                  <div className="relative z-10 mb-6 flex flex-col items-center text-center lg:items-start lg:text-left">
+                    <h3 className="text-3xl font-bold text-[#1f3d73] lg:text-4xl">
+                      {current.name}
+                    </h3>
+                    <p className="mt-1 text-base font-semibold text-[#4a6a9e]">
+                      {current.subtitle}
+                    </p>
                   </div>
 
                   <div
-                    className={`relative z-[1] flex h-full items-center justify-center px-4 pt-20 pb-4 transition-all duration-500 ${
+                    className={`relative z-[1] flex items-center justify-center transition-all duration-500 ${
                       isAnimating
                         ? direction === "right"
                           ? "-translate-x-8 opacity-0"
@@ -167,7 +165,7 @@ export function EngageSection() {
                 </div>
 
                 {/* Features Side */}
-                <div className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] p-8 lg:p-10 flex flex-col justify-center min-h-[460px] lg:min-h-[480px]">
+                <div className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] p-8 lg:p-10 flex flex-col items-center text-center lg:items-start lg:text-left justify-center min-h-[460px] lg:min-h-[480px]">
                   <div
                     className={`grid gap-5 transition-all duration-500 ${
                       isAnimating
@@ -191,7 +189,7 @@ export function EngageSection() {
                                 <IconComponent className="h-6 w-6 text-white" />
                               )}
                             </span>
-                            <div>
+                            <div className="text-left">
                               <h4 className="text-lg font-bold text-white">
                                 {feature.title}
                               </h4>

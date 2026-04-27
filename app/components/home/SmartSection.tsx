@@ -105,7 +105,7 @@ export function SmartSection() {
 
                 {/* Text */}
                 <div
-                  className={`flex flex-col justify-center p-8 lg:p-10 transition-all duration-500 ${
+                  className={`flex flex-col justify-center items-center text-center lg:items-start lg:text-left p-8 lg:p-10 transition-all duration-500 ${
                     isAnimating
                       ? direction === "right"
                         ? "translate-x-4 opacity-0"

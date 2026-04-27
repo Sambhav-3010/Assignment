@@ -150,7 +150,7 @@ export function CompanionsSection() {
 
                 {/* Info */}
                 <div
-                  className={`p-8 lg:p-10 transition-all duration-500 ${isAnimating
+                  className={`flex flex-col items-center text-center lg:items-start lg:text-left p-8 lg:p-10 transition-all duration-500 ${isAnimating
                       ? direction === "right"
                         ? "translate-x-4 opacity-0"
                         : "-translate-x-4 opacity-0"
@@ -165,7 +165,7 @@ export function CompanionsSection() {
                     {current.features.map((feature, i) => (
                       <li
                         key={i}
-                        className="glass flex items-start gap-3 rounded-xl p-4 text-[#d6e3ff] transition-all duration-300 hover:bg-white/15 text-[14px] lg:text-[15px]"
+                        className="glass flex items-start gap-3 rounded-xl p-4 text-[#d6e3ff] transition-all duration-300 hover:bg-white/15 text-[14px] lg:text-[15px] text-left w-full"
                       >
                         <HiOutlineCheckBadge className="mt-0.5 h-6 w-6 shrink-0 text-[#f2cc62]" />
                         <span dangerouslySetInnerHTML={{ __html: feature.replace(/^([^:]+):/, '<strong>$1:</strong>') }} />

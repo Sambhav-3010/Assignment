@@ -10,7 +10,7 @@ export function OfflineSection() {
   return (
     <section className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] py-14 text-white lg:py-20">
       <div className={`${containerClass} grid items-center gap-10 lg:grid-cols-2`}>
-        <div>
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <h2 className="text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl">
             Download Our
             <br />
@@ -22,7 +22,7 @@ export function OfflineSection() {
             Keep learning even without internet connectivity. All features, AI
             labs, and classes made available offline.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
             <button
               type="button"
               className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-[#f6df8b] to-[#d5ad43] px-6 py-4 font-extrabold text-[#1f3767] shadow-[0_8px_24px_rgba(213,173,67,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(213,173,67,0.45)] hover:-translate-y-0.5"

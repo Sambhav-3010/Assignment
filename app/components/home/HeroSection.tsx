@@ -11,7 +11,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-gradient-to-tr from-[#d3aa4a]/6 to-transparent blur-3xl" />
 
       <div className={`${containerClass} grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]`}>
-        <div className="relative z-10">
+        <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left">
           <h1 className="max-w-[10ch] text-5xl font-extrabold leading-[0.93] tracking-[-0.03em] text-[#1f2e4a] sm:text-6xl lg:text-[96px]">
             Asia&apos;s First{" "}
             <span className="bg-gradient-to-r from-[#274c95] to-[#4a7dd4] bg-clip-text text-transparent">
@@ -23,7 +23,7 @@ export function HeroSection() {
             Empowering tomorrow&apos;s leaders across diverse disciplines with
             quality education and advanced learning opportunities.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <button
               type="button"
               className="rounded-xl bg-gradient-to-r from-[#1f3d73] to-[#274c95] px-7 py-3.5 font-bold text-white shadow-[0_8px_24px_rgba(31,61,115,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(31,61,115,0.45)] hover:-translate-y-0.5"
