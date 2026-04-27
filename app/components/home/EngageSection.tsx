@@ -2,7 +2,26 @@
 
 import Image from "next/image";
 import { useState, useCallback } from "react";
-import { HiOutlineUser, HiOutlineShieldCheck, HiOutlineCog6Tooth, HiOutlineChartBar, HiOutlineGlobeAlt, HiOutlineCube, HiOutlineHandRaised } from "react-icons/hi2";
+import { 
+  HiOutlineUser, 
+  HiOutlineShieldCheck, 
+  HiOutlineCog6Tooth, 
+  HiOutlineChartBar, 
+  HiOutlineGlobeAlt, 
+  HiOutlineCube, 
+  HiOutlineHandRaised,
+  HiOutlineVideoCamera,
+  HiOutlineComputerDesktop,
+  HiOutlineDevicePhoneMobile,
+  HiOutlineBolt,
+  HiOutlineLockClosed,
+  HiOutlineDocumentText,
+  HiOutlineCheckCircle,
+  HiOutlineChatBubbleLeftEllipsis,
+  HiOutlineBriefcase,
+  HiOutlineDocumentPlus,
+  HiOutlineHeart
+} from "react-icons/hi2";
 
 import { engageSlides } from "../../lib/home-data";
 import { containerClass } from "../../lib/styles";
@@ -15,6 +34,18 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   globe: HiOutlineGlobeAlt,
   cube: HiOutlineCube,
   hand: HiOutlineHandRaised,
+  "video-camera": HiOutlineVideoCamera,
+  "desktop-computer": HiOutlineComputerDesktop,
+  "device-mobile": HiOutlineDevicePhoneMobile,
+  "lightning-bolt": HiOutlineBolt,
+  "lock-closed": HiOutlineLockClosed,
+  "document-text": HiOutlineDocumentText,
+  "chart-bar": HiOutlineChartBar,
+  "check-circle": HiOutlineCheckCircle,
+  "chat-alt-2": HiOutlineChatBubbleLeftEllipsis,
+  briefcase: HiOutlineBriefcase,
+  "document-add": HiOutlineDocumentPlus,
+  heart: HiOutlineHeart,
 };
 
 export function EngageSection() {
@@ -136,7 +167,7 @@ export function EngageSection() {
                 </div>
 
                 {/* Features Side */}
-                <div className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] p-8 lg:p-10">
+                <div className="bg-gradient-to-br from-[#1a3566] to-[#0d2240] p-8 lg:p-10 flex flex-col justify-center min-h-[460px] lg:min-h-[480px]">
                   <div
                     className={`grid gap-5 transition-all duration-500 ${
                       isAnimating

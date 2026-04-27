@@ -10,9 +10,9 @@ import { containerClass } from "../../lib/styles";
 
 export function JourneyFooterSection() {
   return (
-    <section className="mt-2 bg-gradient-to-b from-[#e8ecf4] to-[#f3f4f6]">
+    <section className="pt-10 bg-linear-to-b from-[#e8ecf4] to-[#f3f4f6]">
       <div className="mx-auto grid w-[96vw] max-w-[1280px] overflow-hidden rounded-[42px] neumorph lg:grid-cols-[1fr_1.1fr]">
-        <div className="grid content-center justify-items-center bg-gradient-to-br from-[#0d2240] to-[#1a3566] px-8 py-12 text-center text-white lg:rounded-r-[120px] lg:px-16 lg:py-18">
+        <div className="grid content-center justify-items-center bg-linear-to-br from-[#0d2240] to-[#1a3566] px-8 py-12 text-center text-white lg:rounded-r-[120px] lg:px-16 lg:py-18">
           {/* GU Logo */}
           <div className="inline-flex items-center gap-3 rounded-full bg-white/90 px-5 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.1)] backdrop-blur-sm">
             <Image
