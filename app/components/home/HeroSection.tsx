@@ -12,12 +12,6 @@ export function HeroSection() {
 
       <div className={`${containerClass} grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]`}>
         <div className="relative z-10">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#274c95]/20 bg-white/70 px-4 py-2 text-sm font-semibold text-[#274c95] backdrop-blur-sm">
-            <span className="flex h-2 w-2 rounded-full bg-[#4ade80]">
-              <span className="inline-flex h-2 w-2 animate-ping rounded-full bg-[#4ade80] opacity-75" />
-            </span>
-            Now Enrolling for 2025-26
-          </div>
           <h1 className="max-w-[10ch] text-5xl font-extrabold leading-[0.93] tracking-[-0.03em] text-[#1f2e4a] sm:text-6xl lg:text-[96px]">
             Asia&apos;s First{" "}
             <span className="bg-gradient-to-r from-[#274c95] to-[#4a7dd4] bg-clip-text text-transparent">

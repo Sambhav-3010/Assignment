@@ -21,7 +21,7 @@ export type EngageSlide = {
   name: string;
   subtitle: string;
   image: string;
-  features: { icon: string; title: string; description: string }[];
+  features: { iconType: string; title: string; description: string }[];
 };
 
 export type TestimonialItem = {
@@ -46,9 +46,20 @@ export const placements: string[] = [
   "Capgemini",
 ];
 
-export const placementLogos: string[] = [
-  asset("/assets/images/main/0.png"),
-  asset("/assets/images/main/3.png"),
+export type PlacementLogo = {
+  src: string;
+  name: string;
+};
+
+export const placementLogos: PlacementLogo[] = [
+  { src: asset("/assets/images/main/0.png"), name: "Ola" },
+  { src: asset("/assets/images/main/1.png"), name: "eInfochips" },
+  { src: asset("/assets/images/main/2.png"), name: "HDFC Bank" },
+  { src: asset("/assets/images/main/3.png"), name: "IBM" },
+  { src: asset("/assets/images/main/4.png"), name: "IndusInd Bank" },
+  { src: asset("/assets/images/main/5.png"), name: "Infosys" },
+  { src: asset("/assets/images/main/6.png"), name: "TCS" },
+  { src: asset("/assets/images/main/7.png"), name: "Capgemini" },
 ];
 
 export const companionFeatures: string[] = [
@@ -140,19 +151,19 @@ export const engageSlides: EngageSlide[] = [
     image: asset("/assets/images/main/iraaj.webp"),
     features: [
       {
-        icon: "👤",
+        iconType: "user",
         title: "Interactive Student Guide",
         description:
           "Humanoid design for answering queries, providing directions, and assisting with campus-related information.",
       },
       {
-        icon: "🌐",
+        iconType: "shield",
         title: "Campus Safety",
         description:
           "Real-time AI-powered monitoring, analysis, and response to enhance security.",
       },
       {
-        icon: "⚙️",
+        iconType: "settings",
         title: "Operational Support",
         description:
           "Streamlines campus efficiency by addressing and managing operational scenarios effectively.",
@@ -165,17 +176,23 @@ export const engageSlides: EngageSlide[] = [
     image: asset("/assets/images/main/saaha.webp"),
     features: [
       {
-        icon: "📊",
+        iconType: "chart",
         title: "Personalized Career Guidance",
         description:
           "Analyzes individual learning patterns, preferences, and goals, offering tailored advice for career and university programs.",
       },
       {
-        icon: "🔗",
+        iconType: "globe",
         title: "Comprehensive and Accessible",
         description:
           "Provides 24/7 availability through counseling rooms or web browsers, offering precise and up-to-date information.",
       },
+      {
+        iconType: "globe",
+        title: "Comprehensive and Accessible",
+        description:
+          "Provides 24/7 availability through counseling rooms or web browsers, offering precise and up-to-date information.",
+      }
     ],
   },
   {
@@ -184,17 +201,23 @@ export const engageSlides: EngageSlide[] = [
     image: asset("/assets/images/main/saha%201%20(2).webp"),
     features: [
       {
-        icon: "🎯",
+        iconType: "cube",
         title: "3D Holographic Learning",
         description:
           "Brings concepts to life with visually engaging holographic displays, making complex subjects easier to understand.",
       },
       {
-        icon: "🤝",
+        iconType: "hand",
         title: "Immersive Interaction",
         description:
           "Allows students to interact with holograms, fostering curiosity and enhancing comprehension through hands-on engagement.",
       },
+      {
+        iconType: "hand",
+        title: "Immersive Interaction",
+        description:
+          "Allows students to interact with holograms, fostering curiosity and enhancing comprehension through hands-on engagement.",
+      }
     ],
   },
 ];

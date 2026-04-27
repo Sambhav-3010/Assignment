@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useCallback } from "react";
+import { HiOutlineCheckBadge } from "react-icons/hi2";
 
 import { asset } from "../../lib/assets";
 import { containerClass } from "../../lib/styles";
@@ -137,10 +138,10 @@ export function CompanionsSection() {
                     {current.features.map((feature, i) => (
                       <li
                         key={feature}
-                        className="glass rounded-xl p-4 text-[#d6e3ff] transition-all duration-300 hover:bg-white/15"
+                        className="glass flex items-start gap-3 rounded-xl p-4 text-[#d6e3ff] transition-all duration-300 hover:bg-white/15"
                       >
-                        <span className="mr-2 text-[#f2cc62]">✦</span>
-                        {feature}
+                        <HiOutlineCheckBadge className="mt-0.5 h-5 w-5 shrink-0 text-[#f2cc62]" />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>

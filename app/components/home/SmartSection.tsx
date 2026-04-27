@@ -85,7 +85,7 @@ export function SmartSection() {
               <div className="grid lg:grid-cols-[1.15fr_1fr]">
                 {/* Image */}
                 <div
-                  className={`overflow-hidden border-b-4 border-[#3d70ba]/30 lg:border-b-0 lg:border-r-4 transition-all duration-500 ${
+                  className={`flex items-center justify-center overflow-hidden transition-all duration-500 ${
                     isAnimating
                       ? direction === "right"
                         ? "-translate-x-4 opacity-0"

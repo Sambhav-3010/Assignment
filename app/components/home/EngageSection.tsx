@@ -2,9 +2,20 @@
 
 import Image from "next/image";
 import { useState, useCallback } from "react";
+import { HiOutlineUser, HiOutlineShieldCheck, HiOutlineCog6Tooth, HiOutlineChartBar, HiOutlineGlobeAlt, HiOutlineCube, HiOutlineHandRaised } from "react-icons/hi2";
 
 import { engageSlides } from "../../lib/home-data";
 import { containerClass } from "../../lib/styles";
+
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  user: HiOutlineUser,
+  shield: HiOutlineShieldCheck,
+  settings: HiOutlineCog6Tooth,
+  chart: HiOutlineChartBar,
+  globe: HiOutlineGlobeAlt,
+  cube: HiOutlineCube,
+  hand: HiOutlineHandRaised,
+};
 
 export function EngageSection() {
   const [index, setIndex] = useState(0);
@@ -103,7 +114,7 @@ export function EngageSection() {
                   </div>
 
                   <div
-                    className={`relative z-[1] flex h-full items-end justify-center px-4 pb-0 pt-20 transition-all duration-500 ${
+                    className={`relative z-[1] flex h-full items-center justify-center px-4 pt-20 pb-4 transition-all duration-500 ${
                       isAnimating
                         ? direction === "right"
                           ? "-translate-x-8 opacity-0"
@@ -111,7 +122,7 @@ export function EngageSection() {
                         : "translate-x-0 opacity-100"
                     }`}
                   >
-                    <div className="relative w-full max-w-[380px] overflow-hidden rounded-t-2xl border-4 border-b-0 border-[#3d70ba]/40 shadow-[0_-8px_30px_rgba(31,61,115,0.2)]">
+                    <div className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border-4 border-[#3d70ba]/40 shadow-[0_8px_30px_rgba(31,61,115,0.2)]">
                       <Image
                         src={current.image}
                         alt={current.name}
@@ -135,27 +146,32 @@ export function EngageSection() {
                         : "translate-x-0 opacity-100"
                     }`}
                   >
-                    {current.features.map((feature, i) => (
-                      <div
-                        key={feature.title}
-                        className="glass group rounded-2xl p-5 transition-all duration-300 hover:bg-white/20 hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)]"
-                        style={{ animationDelay: `${i * 100}ms` }}
-                      >
-                        <div className="flex items-start gap-4">
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl">
-                            {feature.icon}
-                          </span>
-                          <div>
-                            <h4 className="text-lg font-bold text-white">
-                              {feature.title}
-                            </h4>
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#c4d6f5]">
-                              {feature.description}
-                            </p>
+                    {current.features.map((feature, i) => {
+                      const IconComponent = iconMap[feature.iconType];
+                      return (
+                        <div
+                          key={feature.title}
+                          className="glass group rounded-2xl p-5 transition-all duration-300 hover:bg-white/20 hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)]"
+                          style={{ animationDelay: `${i * 100}ms` }}
+                        >
+                          <div className="flex items-start gap-4">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
+                              {IconComponent && (
+                                <IconComponent className="h-6 w-6 text-white" />
+                              )}
+                            </span>
+                            <div>
+                              <h4 className="text-lg font-bold text-white">
+                                {feature.title}
+                              </h4>
+                              <p className="mt-1.5 text-sm leading-relaxed text-[#c4d6f5]">
+                                {feature.description}
+                              </p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>

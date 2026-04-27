@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { FaWindows, FaApple } from "react-icons/fa";
 
 import { asset } from "../../lib/assets";
 import { containerClass } from "../../lib/styles";
@@ -22,14 +25,16 @@ export function OfflineSection() {
           <div className="mt-7 flex flex-wrap gap-3">
             <button
               type="button"
-              className="rounded-xl bg-gradient-to-br from-[#f6df8b] to-[#d5ad43] px-6 py-4 font-extrabold text-[#1f3767] shadow-[0_8px_24px_rgba(213,173,67,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(213,173,67,0.45)] hover:-translate-y-0.5"
+              className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-[#f6df8b] to-[#d5ad43] px-6 py-4 font-extrabold text-[#1f3767] shadow-[0_8px_24px_rgba(213,173,67,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(213,173,67,0.45)] hover:-translate-y-0.5"
             >
+              <FaWindows className="h-5 w-5" />
               Download for Windows
             </button>
             <button
               type="button"
-              className="rounded-xl bg-gradient-to-br from-[#f6df8b] to-[#d5ad43] px-6 py-4 font-extrabold text-[#1f3767] shadow-[0_8px_24px_rgba(213,173,67,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(213,173,67,0.45)] hover:-translate-y-0.5"
+              className="flex items-center gap-2.5 rounded-xl bg-gradient-to-br from-[#f6df8b] to-[#d5ad43] px-6 py-4 font-extrabold text-[#1f3767] shadow-[0_8px_24px_rgba(213,173,67,0.3)] transition-all duration-300 hover:shadow-[0_12px_32px_rgba(213,173,67,0.45)] hover:-translate-y-0.5"
             >
+              <FaApple className="h-5 w-5" />
               Download for Mac
             </button>
           </div>
